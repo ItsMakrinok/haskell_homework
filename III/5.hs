@@ -14,3 +14,9 @@ main = do
     hSetEncoding h enc
     hPutStr h s
     hClose h
+    
+    h2 <- openFile "headings866.txt" ReadMode
+    hSetEncoding h2 enc
+    t <- hGetContents h2
+    print(s == t)
+    hClose h2
