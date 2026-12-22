@@ -16,6 +16,12 @@ save s filename encoding = do
     hPutStr h s
     hClose h
 
+    h2 <- openFile filename ReadMode
+    hSetEncoding h2 enc
+    t <- hGetContents h2
+    print(s == t)
+    hClose h2
+
 main = do
     setLocaleEncoding utf8
     s <- readFile "headings.txt"
